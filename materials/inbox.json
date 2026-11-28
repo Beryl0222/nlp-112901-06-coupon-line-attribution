@@ -1,0 +1,122 @@
+{
+  "format": 1,
+  "records": [
+    {
+      "id": "r01",
+      "kind": "rule",
+      "namespace": "winter",
+      "received_order": 1,
+      "title": "文旅券发布",
+      "text": "满200减50，酒店连续两晚或指定景区联票可用。联票中接驳费排除，活动承担40，门店承担10。平台券可与独立自担折扣叠加。",
+      "references": []
+    },
+    {
+      "id": "r02",
+      "kind": "rule",
+      "namespace": "winter",
+      "received_order": 2,
+      "title": "退款补充",
+      "text": "退款导致计价额跌破200，活动承担部分按各商户所得份额收回。商户自担的早餐券折价不追收已用份额。",
+      "references": [
+        "r01"
+      ]
+    },
+    {
+      "id": "r03",
+      "kind": "offer",
+      "namespace": "host",
+      "received_order": 3,
+      "title": "酒店套餐说明",
+      "text": "灯湾两晚含早餐，付200。可另加40预订接驳。套餐内有可核对的景区分账项目，酒店实收部分见核销单。",
+      "references": []
+    },
+    {
+      "id": "r04",
+      "kind": "offer",
+      "namespace": "park",
+      "received_order": 4,
+      "title": "景区票说明",
+      "text": "酒店合作票每张80，另外附送接驳折价10。独立购买时接驳票不在合作票内。",
+      "references": []
+    },
+    {
+      "id": "r05",
+      "kind": "payment",
+      "namespace": "sale",
+      "received_order": 5,
+      "title": "支付订单 P1",
+      "text": "两晚早饭和景区一张合记240，已用活动券。接送另扣40，票据上也显示在 P1。",
+      "references": [
+        "r03",
+        "r04"
+      ]
+    },
+    {
+      "id": "r06",
+      "kind": "redemption",
+      "namespace": "host",
+      "received_order": 6,
+      "title": "酒店核销 R1",
+      "text": "两晚住宿实收160，已结算活动补贴28，自担早餐券8。早餐已使用。",
+      "references": [
+        "r05"
+      ]
+    },
+    {
+      "id": "r07",
+      "kind": "redemption",
+      "namespace": "park",
+      "received_order": 7,
+      "title": "景区核销 R2",
+      "text": "景区门票80，活动补贴12，已结算。接驳单独开票。",
+      "references": [
+        "r05"
+      ]
+    },
+    {
+      "id": "r08",
+      "kind": "refund",
+      "namespace": "park",
+      "received_order": 8,
+      "title": "退票通知",
+      "text": "游客只退景区门票80，保留接驳。",
+      "references": [
+        "r05",
+        "r07"
+      ]
+    },
+    {
+      "id": "r09",
+      "kind": "offer",
+      "namespace": "host",
+      "received_order": 9,
+      "title": "新增自担承诺",
+      "text": "环道门店自担周末早餐再减十元，活动总券范围不变。",
+      "references": [
+        "r03"
+      ]
+    },
+    {
+      "id": "r10",
+      "kind": "payment",
+      "namespace": "sale",
+      "received_order": 10,
+      "title": "备查订单 P2",
+      "text": "另一个游客只买两晚套餐220，接驳包含在房价中的传言尚无核销依据。",
+      "references": [
+        "r03"
+      ]
+    },
+    {
+      "id": "r11",
+      "kind": "redemption",
+      "namespace": "host",
+      "received_order": 11,
+      "title": "酒店核销 R3",
+      "text": "两晚全额220，接驳未核销，归属仅酒店。",
+      "references": [
+        "r10"
+      ]
+    }
+  ]
+}
