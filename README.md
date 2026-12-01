@@ -13,3 +13,18 @@ python3 inspect_inputs.py materials/inbox.json
 python3 inspect_inputs.py materials/inbox.json --record r08
 python3 -m unittest discover -s tests -v
 ```
+
+## 券规则、套餐与结算追查工具
+
+`voucher/` 把来件原文解析为结构化规则与承诺，按订单认定价款和权益，并为柜员和结算员提供视图。解析只依据原文明确说法：识别不了的分句进入 `unparsed`，适用范围未确认的商户承诺标为待核，自担承诺不自动占用活动补贴。
+
+```bash
+python3 -m voucher materials/inbox.json rules      # 规则结构: 门槛/单位/排除/承担/上下级
+python3 -m voucher materials/inbox.json offers     # 套餐与承诺: 可另购项目、待核范围
+python3 -m voucher materials/inbox.json orders     # 订单列表
+python3 -m voucher materials/inbox.json settle P1  # 结算认定: 计价额、补贴归属、退款影响
+python3 -m voucher materials/inbox.json teller P1  # 柜员视图: 剩余权益、不明费用找谁确认
+python3 -m voucher materials/inbox.json trace P1   # 追索视图: 差额→券版本/原文/凭证/待核份额
+```
+
+认定原则：已领券按领取时（以来件接收序衡量）的有效规则与承诺认定；可另购项目不计入套餐原价，条款排除的费用不计入门槛计价额；同一费用类别只归属一家商户；任何一项实际费用的补贴不超过自己那份可计价金额；部分退款先辨明撤销的服务由哪家归还，再按条款复核满额门槛；拆分无法确定时说明缺哪项证据，已可独立确认的部分继续走账。
